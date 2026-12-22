@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hands-on-ometer</title>
+<!-- A free generator for a hands-on-ometer: a radar chart of how hands-on a technology leader is across disciplines. Enter a title, rate each discipline from 0 to 5 for the highest level reached and the most you'd want in a future role, and save the chart as an image. Also known as a spider chart or skills web for a LinkedIn post. -->
+<meta name="description" content="Rate how hands-on you've been, and how hands-on you'd want to be, across the disciplines a technology leader covers, then save your own radar chart.">
+<meta name="author" content="Dave Polhill">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hands-on-ometer">
+<meta property="og:description" content="How hands-on are you, and how hands-on do you want to be? Rate yourself across technology disciplines and make your own chart.">
+<meta property="og:url" content="https://bigpommiedave.github.io/hands-on-ometer/">
+<meta property="og:image" content="https://bigpommiedave.github.io/hands-on-ometer/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A radar chart comparing highest and desired hands-on levels across ten technology disciplines">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#111111,#eef3f0);--sub:light-dark(#555555,#a9b8b0);--em:#00a86b;--pink:light-dark(#ffd6e0,#3a2730);--line:light-dark(#dcdcdc,#24362d);--field:light-dark(#ffffff,#0b2018)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header.band{background:var(--em);color:#04140d;padding-block:clamp(22px,3vw,40px)}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 8px}
+header p{margin:0;max-width:62ch;font-size:17px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);max-width:1240px;margin:0 auto}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:20px;font-weight:800;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 4px}
+input[type=text],select{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.f{margin-bottom:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;color:var(--sub);font-weight:600;padding:0 6px 6px}
+td{padding:4px 6px;vertical-align:middle}
+td.s{width:84px}td.x{width:44px}
+.rm{width:40px;min-height:40px;border:0;background:transparent;color:var(--sub);font-size:22px;cursor:pointer;border-radius:8px}
+.rm:hover{background:var(--pink);color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button.b{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.p{background:var(--ink);color:var(--bg)}
+.preview{position:sticky;top:16px;align-self:start}
+@media(max-width:860px){.preview{position:static}}
+.frame{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+#out{display:block;width:100%;height:auto;border-radius:6px}
+.hint{font-size:14px;color:var(--sub);margin:10px 0 0}
+#msg{font-size:14px;margin:8px 0 0;min-height:1.4em}
+.levels{background:var(--pink);max-width:none}
+.levels .in{max-width:1240px;margin:0 auto}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin:0;padding:0;list-style:none}
+.lv li{background:var(--bg);border-radius:10px;padding:12px 14px}
+.lv b{display:block;font-size:22px;font-weight:800;line-height:1.1}
+.lv span{font-size:14px;color:var(--sub)}
+footer{font-size:14px;color:var(--sub)}
+footer .in{max-width:1240px;margin:0 auto}footer p{margin:0 0 6px}.credit{font-size:16px;color:var(--ink)}.credit a{color:var(--ink);font-weight:800;text-decoration-color:var(--em);text-decoration-thickness:3px;text-underline-offset:4px}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>Hands-on-ometer</h1>
+  <p>Rate how hands-on you've been, and how hands-on you'd want to be, across the disciplines a technology leader covers. Then save the chart and share it.</p>
+</header>
+
+<main class="band">
+  <section>
+    <h2>Your details</h2>
+    <div class="f"><label for="title">Chart title</label><input type="text" id="title" maxlength="60"></div>
+    <div class="f"><label for="subtitle">Subtitle</label><input type="text" id="subtitle" maxlength="110"></div>
+    <div class="two f">
+      <div><label for="lgA">Blue line label</label><input type="text" id="lgA" maxlength="40"></div>
+      <div><label for="lgB">Orange line label</label><input type="text" id="lgB" maxlength="45"></div>
+    </div>
+    <h2 style="margin-top:22px">Disciplines and ratings</h2>
+    <table>
+      <thead><tr><th>Discipline</th><th>Highest reached</th><th>Most desired</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="btns">
+      <button type="button" class="b" id="add">Add discipline</button>
+      <button type="button" class="b" id="example">Start from the example</button>
+      <button type="button" class="b" id="blank">Clear ratings</button>
+    </div>
+    <p class="hint">Between 3 and 12 disciplines. Ratings use the 0–5 scale below.</p>
+  </section>
+
+  <section class="preview">
+    <h2>Your chart</h2>
+    <div class="frame"><img id="out" alt="Your hands-on radar chart"></div>
+    <div class="btns">
+      <button type="button" class="b p" id="dl" hidden>Download image</button>
+      <button type="button" class="b" id="copy">Copy image</button>
+    </div>
+    <p class="hint" id="saveHint">To save it, right-click the chart and choose Save image, or press and hold it on a phone. It's 1200 × 1400 px, sized for LinkedIn.</p>
+    <p id="msg" role="status"></p>
+  </section>
+</main>
+
+<section class="band levels">
+  <div class="in">
+    <h2>The scale: each level builds on the one before</h2>
+    <ul class="lv" id="lv"></ul>
+  </div>
+</section>
+
+<footer class="band"><div class="in"><p class="credit">Created by <a href="https://www.linkedin.com/in/davepolhill-24635313">Dave Polhill</a>. Connect on LinkedIn to share your chart or join the conversation about what "hands-on" really means.</p><p>The example ratings are Dave's own self-assessment, included to show how it works. Nothing you enter leaves your browser.</p></div></footer>
+
+<canvas id="cv" width="1200" height="1400" hidden></canvas>
+
+<script>
+{
+const LEVELS=[
+ ["0","Foundational knowledge","Enough to hold a conversation and know the main trends, vendors and roles."],
+ ["1","Technical fluency","Understands the options and trade-offs; manages vendors and engineers; makes the final call."],
+ ["2","Technical ownership","Reviews designs and code, spots risks, holds operational accountability; doesn't do the work."],
+ ["3","Prototyper","Builds their own prototypes, analysis and automations, often with AI tools; others productionise."],
+ ["4","Occasional builder","Writes production code when the team is stretched; can personally restore service."],
+ ["5","Ships regularly","Releasing to production is part of the weekly routine; first-line incident response."]];
+const EXAMPLE={title:"My Current Hands-on-ometer",subtitle:"Highest hands-on level reached vs. the most I'd want in a future role (0–5)",lgA:"Highest level reached",lgB:"Maximum desired level in future roles",
+ rows:[["Software Engineering",5,2],["Web",4,2],["Data Engineering",5,3],["BI & Analytics",5,4],["AI & Automation",4,4],["Infrastructure & IT Services",2,2],["Architecture",5,4],["Security",1,2],["CRM & MarTech",3,3],["Data Governance & Management",5,4]]};
+const KEY="hands-on-ometer-v1";
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let state=JSON.parse(JSON.stringify(EXAMPLE));
+
+$("lv").innerHTML=LEVELS.map(l=>`<li><b>${l[0]} ${l[1]}</b><span>${l[2]}</span></li>`).join("");
+
+function opts(v){return [0,1,2,3,4,5].map(n=>`<option value="${n}"${n==v?" selected":""}>${n}</option>`).join("")}
+function renderRows(){
+  $("rows").innerHTML=state.rows.map((r,i)=>`<tr>
+   <td class="n"><input type="text" id="d${i}" data-i="${i}" data-k="0" value="${esc(r[0])}" maxlength="34" aria-label="Discipline ${i+1}"></td>
+   <td class="s"><select id="a${i}" data-i="${i}" data-k="1" aria-label="Highest level reached for discipline ${i+1}">${opts(r[1])}</select></td>
+   <td class="s"><select id="b${i}" data-i="${i}" data-k="2" aria-label="Most desired level for discipline ${i+1}">${opts(r[2])}</select></td>
+   <td class="x"><button type="button" class="rm" data-rm="${i}" aria-label="Remove discipline ${i+1}">×</button></td></tr>`).join("");
+  $("add").disabled=state.rows.length>=12;
+}
+function fillTop(){for(const k of["title","subtitle","lgA","lgB"])$(k).value=state[k];}
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.rows)&&s.rows.length>=3)state=s}catch(e){}}
+
+function wrap(ctx,text,max){
+  const words=String(text).split(/\s+/);const lines=[];let cur="";
+  for(const w of words){const t=cur?cur+" "+w:w;if(ctx.measureText(t).width>max&&cur){lines.push(cur);cur=w}else cur=t}
+  if(cur)lines.push(cur);return lines.slice(0,3);
+}
+function draw(){
+  const c=$("cv"),x=c.getContext("2d");const W=1200,H=1400;
+  const BLUE="#257de0",ORANGE="#f47230",INK="#191919",SEC="#666666",GRID="#d9d9d9",F='"Schibsted Grotesk", system-ui, sans-serif';
+  x.fillStyle="#fff";x.fillRect(0,0,W,H);
+  x.textBaseline="alphabetic";x.textAlign="left";
+  x.fillStyle=INK;x.font=`800 56px ${F}`;x.fillText(state.title||"",72,96);
+  x.fillStyle=SEC;x.font=`400 26px ${F}`;x.fillText(state.subtitle||"",72,142);
+  // legend
+  const ly=196;x.font=`400 26px ${F}`;
+  x.fillStyle=BLUE;x.beginPath();x.roundRect(72,ly-14,34,18,5);x.fill();
+  x.fillStyle=INK;x.fillText(state.lgA||"",118,ly+2);
+  const bx=118+x.measureText(state.lgA||"").width+48;
+  x.fillStyle=ORANGE;x.beginPath();x.roundRect(bx,ly-14,34,18,5);x.fill();
+  x.fillStyle=INK;x.fillText(state.lgB||"",bx+46,ly+2);
+  // radar
+  const rows=state.rows,N=rows.length,cx=W/2,cy=770,R=360,inner=R/6.3;
+  const rad=v=>inner+(R-inner)*(v/5);
+  const ang=i=>-Math.PI/2+i*2*Math.PI/N;
+  const pt=(i,v)=>[cx+Math.cos(ang(i))*rad(v),cy+Math.sin(ang(i))*rad(v)];
+  x.strokeStyle=GRID;x.lineWidth=2;
+  for(let l=0;l<=5;l++){x.beginPath();x.arc(cx,cy,rad(l),0,Math.PI*2);x.stroke()}
+  for(let i=0;i<N;i++){x.beginPath();x.moveTo(cx,cy);const e=[cx+Math.cos(ang(i))*(R+28),cy+Math.sin(ang(i))*(R+28)];x.lineTo(e[0],e[1]);x.stroke()}
+  const poly=(k)=>{x.beginPath();rows.forEach((r,i)=>{const p=pt(i,+r[k]);i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.closePath()};
+  poly(1);x.fillStyle="rgba(37,125,224,0.18)";x.fill();x.strokeStyle=BLUE;x.lineWidth=5;x.lineJoin="round";x.stroke();
+  poly(2);x.strokeStyle=ORANGE;x.lineWidth=5;x.stroke();
+  for(const [k,col] of [[1,BLUE],[2,ORANGE]])rows.forEach((r,i)=>{const p=pt(i,+r[k]);x.beginPath();x.arc(p[0],p[1],8,0,Math.PI*2);x.fillStyle=col;x.fill();x.lineWidth=3;x.strokeStyle="#fff";x.stroke()});
+  // ring numbers in the gap after the first axis
+  const ga=N>1?(ang(0)+ang(1))/2:ang(0);x.font=`600 20px ${F}`;x.textAlign="center";x.textBaseline="middle";
+  for(let l=0;l<=5;l++){const px=cx+Math.cos(ga)*rad(l),py=cy+Math.sin(ga)*rad(l);x.fillStyle="#fff";x.fillRect(px-11,py-12,22,24);x.fillStyle=SEC;x.fillText(String(l),px,py)}
+  // axis labels
+  x.font=`400 26px ${F}`;x.fillStyle=INK;
+  rows.forEach((r,i)=>{const a=ang(i),d=R+70,px=cx+Math.cos(a)*d,py=cy+Math.sin(a)*d;const cs=Math.cos(a);
+    x.textAlign=Math.abs(cs)<0.25?"center":(cs>0?"left":"right");
+    const avail=x.textAlign==="center"?300:(x.textAlign==="left"?W-px-30:px-30);const lines=wrap(x,r[0],Math.min(250,avail));const lh=32;const y0=py-(lines.length-1)*lh/2;
+    lines.forEach((t,j)=>x.fillText(t,px-(x.textAlign==="left"?20:x.textAlign==="right"?-20:0),y0+j*lh))});
+  // key
+  x.textAlign="left";x.textBaseline="alphabetic";x.font=`400 20px ${F}`;x.fillStyle=SEC;
+  x.fillText("Levels build on each other:  0 Foundational knowledge  ·  1 Technical fluency  ·  2 Technical ownership",72,H-70);
+  x.fillText("3 Prototyper  ·  4 Occasional builder  ·  5 Ships regularly",72,H-38);
+  $("out").src=c.toDataURL("image/png");
+}
+let t;function changed(){save();clearTimeout(t);t=setTimeout(draw,60);window.claude?.hot?.snapshot?.(()=>state)}
+
+document.addEventListener("input",e=>{const el=e.target;
+  if(["title","subtitle","lgA","lgB"].includes(el.id)){state[el.id]=el.value;changed();return}
+  if(el.dataset.i!=null){const i=+el.dataset.i,k=+el.dataset.k;state.rows[i][k]=k?+el.value:el.value;changed()}});
+document.addEventListener("change",e=>{const el=e.target;if(el.tagName==="SELECT"&&el.dataset.i!=null){state.rows[+el.dataset.i][+el.dataset.k]=+el.value;changed()}});
+$("rows").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;if(state.rows.length<=3){$("msg").textContent="Keep at least 3 disciplines for a radar chart.";return}state.rows.splice(+b.dataset.rm,1);renderRows();changed()});
+$("add").addEventListener("click",()=>{if(state.rows.length>=12)return;state.rows.push(["New discipline",0,0]);renderRows();changed();$("d"+(state.rows.length-1)).select()});
+$("example").addEventListener("click",()=>{state=JSON.parse(JSON.stringify(EXAMPLE));fillTop();renderRows();changed()});
+$("blank").addEventListener("click",()=>{state.rows.forEach(r=>{r[1]=0;r[2]=0});renderRows();changed()});
+$("copy").addEventListener("click",async()=>{
+  try{const blob=await new Promise(r=>$("cv").toBlob(r,"image/png"));await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);$("msg").textContent="Copied. Paste it straight into a LinkedIn post."}
+  catch(e){$("msg").textContent="Your browser didn't allow copying. Right-click or press and hold the chart to save it instead."}});
+
+let dlApi=null;
+const fname=()=>((state.title||"hands-on-ometer").replace(/[^A-Za-z0-9 _.-]+/g,"").trim().replace(/\s+/g," ")||"hands-on-ometer")+".png";
+$("dl").addEventListener("click",async()=>{
+  if(!dlApi){const a=document.createElement("a");a.href=$("cv").toDataURL("image/png");a.download=fname();document.body.appendChild(a);a.click();a.remove();return}
+  try{const blob=await new Promise(r=>$("cv").toBlob(r,"image/png"));
+    await dlApi.save({filename:fname(),data:blob});$("msg").textContent="Saved."}
+  catch(e){$("msg").textContent="The download didn't go through. Right-click or press and hold the chart to save it instead."}});
+
+function start(d){if(d&&Array.isArray(d.rows)&&d.rows.length>=3)state=d;else load();fillTop();renderRows();
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(draw);draw();}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+if(window.claude?.use){window.claude.use("downloads").then(api=>{if(api){dlApi=api;$("dl").hidden=false}}).catch(()=>{})}else{$("dl").hidden=false;$("saveHint").textContent="Download the chart, or copy it and paste it straight into a post. It's 1200 × 1400 px, sized for LinkedIn."}
+}
+</script>
+</body>
+</html>
